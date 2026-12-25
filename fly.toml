@@ -1,0 +1,32 @@
+app = 'mcfly'
+primary_region = 'fra'
+kill_signal = "SIGTERM"
+kill_timeout = 90
+
+[build]
+  dockerfile = 'Containerfile'
+  ignorefile = ".containerignore"
+
+[[services]]
+  internal_port = 25565
+  protocol = "tcp"
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[services.ports]]
+    port = 25565
+
+  [[services.tcp_checks]]
+    grace_priod = "30s"
+    interval = "10s"
+    timeout = "2s"
+
+[[vm]]
+  memory = '8gb'
+  cpus = 4
+  memory_mb = 8192
+
+[[mounts]]
+  source = "minecraft_data"
+  destination = "/data"
